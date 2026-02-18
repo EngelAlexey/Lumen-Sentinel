@@ -6,7 +6,7 @@ import {
   wixEventsV2 as wixEvents,
   schedule,
   orders as eventOrders,
-  ricos as wixEventsRichText,
+  // ricos as wixEventsRichText,
 } from '@wix/events';
 import { cookies } from 'next/headers';
 import { WIX_REFRESH_TOKEN } from '@app/constants';
@@ -18,7 +18,7 @@ export const getWixClient = async () => {
     refreshToken = JSON.parse(
       cookieStore.get(WIX_REFRESH_TOKEN)?.value || '{}'
     );
-  } catch (e) {}
+  } catch (e) { }
   const wixClient = createClient({
     modules: {
       products,
@@ -28,7 +28,7 @@ export const getWixClient = async () => {
       schedule,
       orders,
       eventOrders,
-      wixEventsRichText,
+      // wixEventsRichText,
       currentCart,
       redirects,
     },

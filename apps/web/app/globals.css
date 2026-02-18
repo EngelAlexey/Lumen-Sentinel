@@ -84,7 +84,8 @@ body {
   margin: 0;
   font: normal normal normal 18px/1.4em avenir-lt-w01_35-light1475496,
     sans-serif;
-  @apply text-black;
+  @apply bg-academy-bg text-slate-900 transition-colors duration-300;
+  @apply dark:bg-vault-bg dark:text-vault-text;
   @apply font-helvetica;
 }
 

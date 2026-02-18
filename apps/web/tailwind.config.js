@@ -1,5 +1,6 @@
 /** @type {import('tailwindcss').Config} */
 module.exports = {
+  darkMode: 'class',
   content: [
     './node_modules/flowbite-react/**/*.js',
     './app/**/*.{js,ts,jsx,tsx}',
@@ -9,6 +10,22 @@ module.exports = {
   theme: {
     extend: {
       colors: {
+        // Academy Theme (Light/Gaming)
+        academy: {
+          bg: '#F8FAFC', // Slate-50
+          primary: '#0EA5E9', // Sky-500
+          secondary: '#6366F1', // Indigo-500
+          accent: '#F59E0B', // Amber-500
+        },
+        // Vault Theme (Dark/Secure)
+        vault: {
+          bg: '#0F172A', // Slate-900
+          card: '#1E293B', // Slate-800
+          text: '#E2E8F0', // Slate-200
+          primary: '#10B981', // Emerald-500 (Safe)
+          alert: '#EF4444', // Red-500 (Danger)
+          warning: '#F59E0B', // Amber-500
+        },
         'yellow-100': '#ffc657',
         'blue-100': '#5362ac',
         'white-15': 'rgba(255,255,255,0.15)',
@@ -27,6 +44,10 @@ module.exports = {
       },
       animation: {
         'fade-in': 'fade 3s ease-in-out',
+      },
+      fontFamily: {
+        sans: ['var(--font-inter)', 'sans-serif'],
+        mono: ['var(--font-roboto-mono)', 'monospace'],
       },
     },
   },

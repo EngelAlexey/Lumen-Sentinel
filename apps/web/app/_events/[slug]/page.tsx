@@ -38,32 +38,33 @@ export default async function EventPage({ params }: any) {
 
   const [tickets, schedule, eventRichText] = event
     ? await Promise.all([
-        (
-          await wixClient.eventOrders.queryAvailableTickets({
-            filter: { eventId: event._id },
-            offset: 0,
-            limit: 100,
-            sort: 'orderIndex:asc',
-          })
-        ).definitions?.map((ticket) => ({
-          ...ticket,
-          canPurchase:
-            ticket.limitPerCheckout! > 0 &&
-            (!ticket.salePeriod ||
-              (new Date(ticket.salePeriod.endDate!) > new Date() &&
-                new Date(ticket.salePeriod.startDate!) < new Date())),
-        })) as TicketDefinitionExtended[],
-        wixClient.schedule.listScheduleItems({
-          eventId: [event._id!],
+      (
+        await wixClient.eventOrders.queryAvailableTickets({
+          filter: { eventId: event._id },
+          offset: 0,
           limit: 100,
-        }),
-        wixClient.wixEventsRichText
-          .queryRichContent()
-          .limit(1)
-          .eq('eventId', event._id!)
-          .find()
-          .then((evRichTexts) => evRichTexts.items?.[0]),
-      ])
+          sort: 'orderIndex:asc',
+        })
+      ).definitions?.map((ticket) => ({
+        ...ticket,
+        canPurchase:
+          ticket.limitPerCheckout! > 0 &&
+          (!ticket.salePeriod ||
+            (new Date(ticket.salePeriod.endDate!) > new Date() &&
+              new Date(ticket.salePeriod.startDate!) < new Date())),
+      })) as TicketDefinitionExtended[],
+      wixClient.schedule.listScheduleItems({
+        eventId: [event._id!],
+        limit: 100,
+      }),
+      // wixClient.wixEventsRichText
+      //   .queryRichContent()
+      //   .limit(1)
+      //   .eq('eventId', event._id!)
+      //   .find()
+      //   .then((evRichTexts) => evRichTexts.items?.[0]),
+      Promise.resolve(null),
+    ])
     : [];
 
   return (
@@ -99,36 +100,36 @@ export default async function EventPage({ params }: any) {
               <h3 className="my-4 sm:my-6">{event.shortDescription}</h3>
               {event.registration?.status ===
                 wixEvents.RegistrationStatusStatus.OPEN_TICKETS && (
-                <a
-                  className="btn-main inline-block w-full sm:w-auto text-center"
-                  href={`/events/${event.slug}#tickets`}
-                >
-                  Buy Tickets
-                </a>
-              )}
+                  <a
+                    className="btn-main inline-block w-full sm:w-auto text-center"
+                    href={`/events/${event.slug}#tickets`}
+                  >
+                    Buy Tickets
+                  </a>
+                )}
               {event.registration?.status ===
                 wixEvents.RegistrationStatusStatus.OPEN_EXTERNAL && (
-                <a
-                  className="btn-main inline-block w-full sm:w-auto text-center"
-                  href={event.registration.external!.url!}
-                >
-                  Buy Tickets
-                </a>
-              )}
+                  <a
+                    className="btn-main inline-block w-full sm:w-auto text-center"
+                    href={event.registration.external!.url!}
+                  >
+                    Buy Tickets
+                  </a>
+                )}
               {[
                 wixEvents.RegistrationStatusStatus.CLOSED_MANUALLY,
                 wixEvents.RegistrationStatusStatus.CLOSED_AUTOMATICALLY,
               ].includes(event.registration?.status!) && (
-                <div>
-                  <p className="border-2 inline-block p-3">
-                    Registration is closed
-                    <br />
-                    <a href="/" className="underline">
-                      See other events
-                    </a>
-                  </p>
-                </div>
-              )}
+                  <div>
+                    <p className="border-2 inline-block p-3">
+                      Registration is closed
+                      <br />
+                      <a href="/" className="underline">
+                        See other events
+                      </a>
+                    </p>
+                  </div>
+                )}
             </div>
           </div>
           <div className="max-w-3xl mx-auto text-[14px] sm:text-base px-3 sm:px-0">
@@ -166,11 +167,11 @@ export default async function EventPage({ params }: any) {
               wixEvents.RegistrationStatusStatus.CLOSED_MANUALLY,
               wixEvents.RegistrationStatusStatus.OPEN_TICKETS,
             ].includes(event.registration?.status!) && (
-              <div className="my-4 sm:my-10">
-                <h2 className="mt-7">TICKETS</h2>
-                <TicketsTable tickets={tickets!} event={event} />
-              </div>
-            )}
+                <div className="my-4 sm:my-10">
+                  <h2 className="mt-7">TICKETS</h2>
+                  <TicketsTable tickets={tickets!} event={event} />
+                </div>
+              )}
             <div className="my-4">
               <h2 className="mt-7">Share this event</h2>
               <div className="my-4 flex gap-2">
