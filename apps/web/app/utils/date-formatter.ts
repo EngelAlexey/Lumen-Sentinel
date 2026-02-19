@@ -23,10 +23,11 @@ export function formatDateWithTime(date: Date, timeZone: string): string {
 
 export function getDatePart(
   date: Date,
-  part: 'day' | 'month' | 'weekday',
+  part: 'day' | 'month' | 'weekday' | 'year',
   timeZone: string
 ): string {
-  const value = part === 'day' ? '2-digit' : 'short';
+  const value =
+    part === 'day' ? '2-digit' : part === 'year' ? 'numeric' : 'short';
   return Intl.DateTimeFormat(LOCALE, {
     [part]: value,
     timeZone,

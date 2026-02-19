@@ -2,8 +2,6 @@ import './globals.css';
 import Footer from '@app/components/Layout/Footer';
 import Header from '@app/components/Layout/Header';
 import { ClientProvider } from '@app/components/Provider/ClientProvider';
-import { SidebarUI } from '@app/components/Sidebar/SidebarUI';
-import { NotPremium } from '@app/components/NotPremium/NotPremium';
 import { LoginModal } from '@app/components/LoginModal/LoginModal';
 
 /**
@@ -34,8 +32,6 @@ export default function RootLayout({
             <ClientProvider>
               <Header />
               <main className="bg-site min-h-[600px]">{children}</main>
-              <SidebarUI />
-              <NotPremium />
               <LoginModal />
             </ClientProvider>
             <div className="mt-10 sm:mt-20">

@@ -18,7 +18,7 @@ export const getWixClient = async () => {
     refreshToken = JSON.parse(
       cookieStore.get(WIX_REFRESH_TOKEN)?.value || '{}'
     );
-  } catch (e) { }
+  } catch (e) {}
   const wixClient = createClient({
     modules: {
       products,
